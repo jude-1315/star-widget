@@ -1,0 +1,38 @@
+:host {
+  display: inline-block;
+  outline: none; // Removing outline as we handle focus visually if needed
+}
+
+.stars-container {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.star-wrapper {
+  display: flex;
+  cursor: pointer;
+  transition: transform 0.2s ease-in-out;
+  
+  // Basic hover zoom effect
+  &:hover:not(.disabled):not(.readonly) {
+    transform: scale(1.2); 
+  }
+
+  &.disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+    filter: grayscale(100%);
+  }
+
+  &.readonly {
+    cursor: default;
+    // We don't scale or change cursor for readonly
+  }
+}
+
+// Optional: Add specific focus styles for accessibility
+:host(:focus-visible) .stars-container {
+  outline: 2px solid #005fcc;
+  border-radius: 4px;
+}
